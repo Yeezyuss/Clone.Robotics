@@ -14,6 +14,9 @@ An Clone Aı Exıı Hacky for LLm for Improving Proto Clone"s Arm bionic
 # 🦾 CLONE ROBOTICS 🦾
 ### ⚡ A Custom LLM That Teaches a Robotic Arm to Move Like It Means It ⚡
 
+<img width="545" height="768" alt="817c9bec-d840-40ca-bafe-96ed40d5f8db" src="https://github.com/user-attachments/assets/a168dc94-5975-4076-ad70-ad43f35a5758" />
+
+
 ![Event](https://img.shields.io/badge/Event-Clone.Ai%20Robotics%20Event-blueviolet?style=for-the-badge&logo=probot)
 ![Venue](https://img.shields.io/badge/Venue-Chase%20Centre%2C%20USA-orange?style=for-the-badge&logo=googlemaps)
 ![Type](https://img.shields.io/badge/Type-Hackathon-red?style=for-the-badge&logo=devpost)
@@ -71,6 +74,25 @@ We're building a **custom large language model** purpose-trained for the mechatr
                   │  BASE   │  ← 🧱 Rotating base
                   └─────────┘
 ```
+# Snap Shots
+
+<img width="736" height="912" alt="b56e50ac-033a-4564-95db-28b44c74b53e" src="https://github.com/user-attachments/assets/ffbd1b06-b29a-429c-9f7b-0fb010a42a21" />
+
+
+
+https://github.com/user-attachments/assets/602b39a6-8e28-4bdf-9d47-ff010fff2adb
+
+# Clone Working Bionics With Our Custom LLm
+
+<img width="1080" height="1080" alt="IMG-20261114-WA0009 jpg" src="https://github.com/user-attachments/assets/15d03425-4927-4342-9287-cf5051b0ecbe" />
+
+<img width="1080" height="1080" alt="IMG-20261114-WA0007 jpg" src="https://github.com/user-attachments/assets/db6f7d2f-3f08-47d4-a728-c546f81faad4" />
+
+<img width="1080" height="608" alt="IMG-20261114-WA0008 jpg" src="https://github.com/user-attachments/assets/d3f56a46-b29d-41cd-a856-a3d80537e848" />
+
+
+https://github.com/user-attachments/assets/c877d14c-799a-4ceb-b6ea-41eeaf49b9f1
+
 
 ---
 
@@ -90,6 +112,20 @@ We're building a **custom large language model** purpose-trained for the mechatr
         │
         └──── 📡 Sensor feedback loop ───▶ back into the LLM 🔁
 ```
+
+# Our Working Prototype With Cluster LLm
+
+
+
+https://github.com/user-attachments/assets/4b12c846-5f91-4316-bbec-a449a5d4baef
+
+<img width="1080" height="1080" alt="IMG-20261114-WA0007 jpg" src="https://github.com/user-attachments/assets/2308cf1e-a17c-4742-bfe3-2bfcd8452685" /> 
+
+<img width="1080" height="1080" alt="IMG-20261114-WA0009 jpg" src="https://github.com/user-attachments/assets/833efe9c-eaf6-4154-9133-4f1be15e1c39" /> 
+
+<img width="580" height="795" alt="IMG-20261114-WA0006 jpg" src="https://github.com/user-attachments/assets/1fe8b0a6-9a9f-4ca4-ac14-cffbf42697fe" />
+
+
 
 | Layer | Role | Emoji |
 |-------|------|:-----:|
