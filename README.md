@@ -127,6 +127,14 @@ https://github.com/user-attachments/assets/4b12c846-5f91-4316-bbec-a449a5d4baef
 
 
 
+
+# Snap Of Human Test Case
+
+<img width="480" height="360" alt="WhatsApp Image 2026-11-26 at 3 14 47 PM" src="https://github.com/user-attachments/assets/09abb3e7-903e-4f89-8fcf-81889f583f67" />
+
+
+
+
 | Layer | Role | Emoji |
 |-------|------|:-----:|
 | **Language Understanding** | Parses intent from natural language | 🗣️ |
