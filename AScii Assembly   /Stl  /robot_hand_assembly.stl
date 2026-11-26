@@ -1,0 +1,119 @@
+"""Generates robot_hand_assembly.stl (ASCII STL, units = mm).
+Parts: wrist cylinder, palm, 4 fingers x 3 phalanges, thumb x 2 phalanges,
+hinge-pin cylinders at every joint. All parts are placed in assembled pose.
+"""
+import math
+
+tris = []  # each: (a, b, c) with a=(x,y,z)
+
+
+def sub(a, b): return (a[0]-b[0], a[1]-b[1], a[2]-b[2])
+def cross(a, b): return (a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0])
+def dot(a, b): return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
+
+
+def tri(out, a, b, c, center):
+    """Append triangle oriented so its normal points away from `center`."""
+    n = cross(sub(b, a), sub(c, a))
+    mid = ((a[0]+b[0]+c[0])/3, (a[1]+b[1]+c[1])/3, (a[2]+b[2]+c[2])/3)
+    if dot(n, sub(mid, center)) < 0:
+        b, c = c, b
+    out.append((a, b, c))
+
+
+def box(cx, cy, cz, sx, sy, sz):
+    out, c = [], (cx, cy, cz)
+    h = (sx/2, sy/2, sz/2)
+    v = {(i, j, k): (cx+(2*i-1)*h[0], cy+(2*j-1)*h[1], cz+(2*k-1)*h[2])
+         for i in (0, 1) for j in (0, 1) for k in (0, 1)}
+    quads = [
+        [(0,0,0),(0,1,0),(0,1,1),(0,0,1)], [(1,0,0),(1,1,0),(1,1,1),(1,0,1)],
+        [(0,0,0),(1,0,0),(1,0,1),(0,0,1)], [(0,1,0),(1,1,0),(1,1,1),(0,1,1)],
+        [(0,0,0),(1,0,0),(1,1,0),(0,1,0)], [(0,0,1),(1,0,1),(1,1,1),(0,1,1)],
+    ]
+    for q in quads:
+        p = [v[i] for i in q]
+        tri(out, p[0], p[1], p[2], c)
+        tri(out, p[0], p[2], p[3], c)
+    return out
+
+
+def cyl(cx, cy, cz, r, length, axis="x", seg=28):
+    """Cylinder centered at (cx,cy,cz) along x, y or z."""
+    out, c = [], (cx, cy, cz)
+
+    def pt(t, a):
+        u, w = r*math.cos(a), r*math.sin(a)
+        if axis == "x": return (cx+t, cy+u, cz+w)
+        if axis == "y": return (cx+u, cy+t, cz+w)
+        return (cx+u, cy+w, cz+t)
+
+    for s in range(seg):
+        a0, a1 = 2*math.pi*s/seg, 2*math.pi*(s+1)/seg
+        p0, p1 = pt(-length/2, a0), pt(-length/2, a1)
+        q0, q1 = pt(length/2, a0), pt(length/2, a1)
+        tri(out, p0, p1, q1, c); tri(out, p0, q1, q0, c)
+        tri(out, (cx if axis != "x" else cx-length/2,
+                  cy if axis != "y" else cy-length/2,
+                  cz if axis != "z" else cz-length/2), p0, p1, c)
+        tri(out, (cx if axis != "x" else cx+length/2,
+                  cy if axis != "y" else cy+length/2,
+                  cz if axis != "z" else cz+length/2), q0, q1, c)
+    return out
+
+
+def rot_z(ts, pivot, deg):
+    a = math.radians(deg); ca, sa = math.cos(a), math.sin(a)
+    def f(p):
+        x, y = p[0]-pivot[0], p[1]-pivot[1]
+        return (pivot[0]+x*ca-y*sa, pivot[1]+x*sa+y*ca, p[2])
+    return [tuple(f(p) for p in t) for t in ts]
+
+
+def finger(x, y0, width, lengths, thick=18, gap=3, pin_r=5):
+    """Chain of phalanges along +y starting at y0, hinge pins in the gaps."""
+    out, y = [], y0
+    for i, L in enumerate(lengths):
+        out += box(x, y+L/2, 0, width, L, thick)
+        y += L
+        if i < len(lengths)-1:
+            out += cyl(x, y+gap/2, 0, pin_r, width+4, "x")
+            y += gap
+    return out
+
+
+# ---------------- assembly ----------------
+parts = []
+# wrist + palm
+parts += cyl(0, -55, 0, 22, 30, "y")
+parts += box(0, 0, 0, 84, 80, 26)
+# knuckle pins on top of palm
+for x in (-30, -10, 10, 30):
+    parts += cyl(x, 43, 0, 5, 20, "x")
+
+# fingers: (x, phalange lengths, width)
+for x, L in [(-30, [34, 22, 18]), (-10, [38, 25, 20]),
+             (10, [36, 24, 19]), (30, [30, 20, 16])]:
+    parts += finger(x, 46, 16, L)
+
+# thumb: built along +y at the origin, then rotated and moved to the palm side
+thumb = finger(0, 0, 18, [30, 24], thick=18)
+thumb = rot_z(thumb, (0, 0), 55)
+thumb = [tuple((p[0]-52, p[1]-20, p[2]) for p in t) for t in thumb]
+parts += thumb
+parts += cyl(-47, -17, 0, 6, 22, "z")  # thumb base pin
+
+# ---------------- write ASCII STL ----------------
+with open("/mnt/user-data/outputs/robot_hand_assembly.stl", "w") as f:
+    f.write("solid robot_hand_assembly\n")
+    for a, b, c in parts:
+        n = cross(sub(b, a), sub(c, a))
+        m = math.sqrt(dot(n, n)) or 1.0
+        f.write(f"  facet normal {n[0]/m:.6e} {n[1]/m:.6e} {n[2]/m:.6e}\n")
+        f.write("    outer loop\n")
+        for p in (a, b, c):
+            f.write(f"      vertex {p[0]:.6e} {p[1]:.6e} {p[2]:.6e}\n")
+        f.write("    endloop\n  endfacet\n")
+    f.write("endsolid robot_hand_assembly\n")
+
+print(len(parts), "triangles written")
